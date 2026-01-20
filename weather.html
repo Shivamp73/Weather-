@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="weather-card">
+    <div class="search-box">
+      <input type="text" placeholder="enter city name" />
+      <button>
+        <img src="https://img.icons8.com/ios-filled/50/000000/search--v1.png" alt="search" />
+      </button>
+    </div>
+    <div class="weather-icon">
+      <img src="https://img.icons8.com/ios/100/ffffff/rain--v1.png" alt="weather" />
+    </div>
+    <div class="temperature">22°C</div>
+    <div class="city">New York</div> 
+    <div class="details">
+      <div class="humidity">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/humidity.png" />
+        <span class="shivam">50%</span>
+        <span>humidity</span>
+        <p></p>
+      </div>
+      <div class="wind">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/wind.png" />
+        <span class="aditi">15 km/h</span>
+        <span>wind speed</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiKey = "3afc6b54182b194f4730080f5ed9d849";
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    const search_Bar = document.querySelector(".search-box input");
+    const search_Btn = document.querySelector(".search-box button");
+    const weatherIcon = document.querySelector(".weather-icon img");
+
+    async function checkWeather(city){
+        const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+        var data = await response.json();
+
+        console.log(data);
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".temperature").innerHTML = data.main.temp + "°C";
+        document.querySelector(".shivam").innerHTML = data.main.humidity + "%";
+        document.querySelector(".aditi").innerHTML = data.wind.speed + "K/H";
+
+       if(data.weather[0].main == "Clouds"){
+            weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1163/1163624.png";
+        }else if(data.weather[0].main == "Clear"){
+            weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/869/869869.png";
+        }else if(data.weather[0].main == "Rain"){
+            weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/3351/3351979.png";
+        }else if(data.weather[0].main == "Drizzle"){
+            weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/4005/4005901.png";
+        }else if(data.weather[0].main == "Mist"){
+            weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/4005/4005801.png";
+        }
+
+
+    }
+    search_Btn.addEventListener("click", ()=>{
+
+        checkWeather(search_Bar.value);
+
+    });
+    
+  </script>
+</body>
+</html>
